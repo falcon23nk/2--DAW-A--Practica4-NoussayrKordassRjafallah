@@ -1,0 +1,1372 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+:root {
+    --naranja: #FF6200;
+    --crema: #F1EDE5;
+    --gris: #242424;
+    --wwl: #DED8C8;
+    --blanco: #F1EDE5;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/*HERO*/
+.hero {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background-image: url(../IMAGENES/SPORTS/hero-sports.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 20%;
+
+    h1 {
+        padding: 2rem;
+        margin-top: auto;
+        color: white;
+        font-family: 'Barlow Condensed';
+        font-weight: 900;
+        font-size: clamp(4rem, 2.6rem + 5.333vw, 9rem);
+        line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+        height: 60vh;
+
+        h1 {
+            padding: 1.5rem;
+        }
+    }
+}
+
+/*NAV*/
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+
+    .nav-logo {
+        position: absolute;
+        top: 2rem;
+        left: 2rem;
+        z-index: 22;
+        transition: top 0.5s, left 0.5s, opacity 0.5s;
+
+        img {
+            display: block;
+        }
+    }
+
+    .nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 5rem;
+        width: 55rem;
+        margin-left: auto;
+        padding: 1rem 12rem 1.35rem 0;
+        list-style: none;
+        background-image: url("../IMAGENES/nav-iconos.png"), url("../IMAGENES/nav-larga.png"), url("../IMAGENES/nav-fondo.png");
+        background-position: right, left, right;
+        background-repeat: no-repeat;
+        transition: width 0.5s ease;
+
+        li a {
+            text-decoration: none;
+            color: white;
+            font-size: 0.8rem;
+            font-family: Special Gothic Expanded One;
+
+            &:hover,
+            &.active {
+                color: var(--naranja);
+            }
+        }
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    &.scrolled {
+        .nav-logo {
+            top: 0.65rem;
+            left: 8rem;
+        }
+
+        .nav {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .nav {
+            width: 38rem;
+            gap: 1.5rem;
+            padding-right: 10rem;
+        }
+    }
+
+    @media (max-width: 900px) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        transition: background-color 0.4s;
+
+        .nav-logo {
+            position: static;
+
+            img {
+                width: 9rem;
+            }
+        }
+
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 2.5rem;
+            height: 2.5rem;
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            z-index: 23;
+
+            span {
+                display: block;
+                height: 2px;
+                width: 1.6rem;
+                background: var(--crema);
+                border-radius: 99px;
+                transition: .3s ease;
+
+                &:nth-child(3) {
+                    width: 1.2rem;
+                }
+            }
+        }
+
+        .primary-navigation {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            padding: 0 4rem;
+            background-color: black;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(100%);
+            transition:
+                opacity .4s ease,
+                visibility 0s linear .5s,
+                transform .5s ease-in-out;
+        }
+
+        .nav {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 0;
+            background-image: none;
+
+            li {
+                min-width: 100%;
+                border-bottom: solid 1px var(--crema);
+                margin-bottom: 1rem;
+            }
+
+            li a {
+                display: block;
+                font-size: clamp(2rem, 1.58rem + 1.6vw, 3.5rem);
+                padding-bottom: 1rem;
+            }
+        }
+
+        &.scrolled {
+            background-color: var(--gris);
+            border-bottom: solid 3px white;
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    body.menu-open {
+        overflow: hidden;
+
+        .nav-bar .primary-navigation {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+            transition:
+                opacity .4s ease,
+                visibility 0s,
+                transform .5s ease-in-out;
+        }
+
+        .nav-bar .menu-toggle span {
+            &:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+                width: 1.6rem;
+            }
+        }
+    }
+}
+
+/*BANDA NARANJA*/
+.banda-orange {
+    background-color: var(--naranja);
+    height: 25vh;
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        height: 100%;
+
+        li {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+
+            color: white;
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(5rem, 3.88rem + 4.267vw, 9rem);
+            }
+
+            p {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(1.2rem, 1.088rem + 0.427vw, 1.6rem);
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        ul {
+            li {
+                gap: 1rem;
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        height: auto;
+        padding: 2rem 1.5rem;
+
+        ul {
+            /* en móvil uno debajo de otro */
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+
+            li {
+                flex-direction: column;
+                gap: 0;
+                text-align: center;
+            }
+        }
+    }
+}
+
+
+
+/*MOTOCROSS*/
+.motocross {
+    background-color: var(--blanco);
+
+    .hero-motocross {
+        background-image: url(../IMAGENES/SPORTS/hero-moto.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 90vh;
+
+        display: flex;
+        /* mando el titulo al limite de abajo de la foto */
+        align-items: flex-end;
+
+        h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-style: normal;
+            color: white;
+            font-size: clamp(4rem, 2.32rem + 6.4vw, 10rem);
+            padding: 1.5rem 7rem;
+        }
+    }
+
+    .header-motocross {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        border-bottom: solid 3px var(--gris);
+        margin: 0 auto;
+        width: 90%;
+
+        .left-moto {
+            padding: 8rem 5rem 8rem 2rem;
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(3rem, 2.44rem + 2.133vw, 5rem);
+                padding-bottom: 1.5rem;
+            }
+
+            p {
+                font-family: Inter;
+                font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+                line-height: clamp(1.7rem, 1.616rem + 0.32vw, 2rem);
+                padding-bottom: 2rem;
+
+            }
+
+            .mini-band {
+                border-left: solid 5px var(--naranja);
+                background-color: black;
+                padding: 2rem;
+
+
+                h3 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                    color: white;
+                    padding-bottom: 1rem;
+
+                }
+
+                p {
+                    display: flex;
+                    align-items: flex-end;
+                    padding: 0.5rem;
+                    color: var(--naranja);
+                    font-weight: bold;
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .right-moto {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 10rem);
+            gap: 1rem;
+            align-self: center;
+            /* subo los 4 cuadritos un poco para que se alineen con el texto */
+            transform: translateY(-5rem);
+
+
+
+            >div {
+                padding: 1.5rem 1.7rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background-color: var(--wwl);
+
+                h1 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                }
+
+                .high {
+                    font-family: Inter;
+                    font-weight: bold;
+                }
+
+                p {
+                    font-family: Inter;
+                }
+            }
+
+            .cuadro2 {
+                background-color: var(--naranja);
+            }
+
+            .cuadro3 {
+                background-color: black;
+                color: white;
+            }
+        }
+    }
+
+    .content-motocross {
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 6rem 0rem;
+            align-items: flex-end;
+
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(2.5rem, 2.08rem + 1.6vw, 4rem);
+            }
+
+            .mini-label-1 {
+                display: flex;
+                color: white;
+                padding: 0.4rem 1.8rem 0.4rem 1.2rem;
+                background-image: url(../IMAGENES/mini-label.png);
+                background-repeat: no-repeat;
+                background-size: 100% 100%;
+                background-position: center;
+
+                p {
+                    font-family: Inter;
+                    margin: 0;
+                    font-size: 0.85rem;
+                }
+            }
+        }
+
+        .columns-2 {
+            display: grid;
+            /* las tres fotos */
+            grid-template-columns: repeat(3, 1fr);
+            padding: 2rem 6rem 6rem;
+
+            .card-2 {
+                h3 {
+                    font-family: Anton;
+                    font-synthesis: none;
+                    font-size: 2rem;
+                    padding: 1rem 0rem 0.8rem 0.3rem;
+                }
+
+                p {
+                    font-family: Inter;
+                    color: #474747;
+                    font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                    padding: 0 2rem 1rem 0.3rem;
+
+                }
+
+            }
+        }
+    }
+
+    @media (max-width: 1600px) {
+        .header-motocross {
+            .left-moto {
+                p br {
+                    display: none;
+                }
+
+                .mini-band h3 br {
+                    display: none;
+                }
+            }
+        }
+
+        .content-motocross {
+            .columns-2 {
+                gap: 2rem;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .hero-motocross {
+            height: 60vh;
+
+            h1 {
+                padding: 1.5rem 5%;
+            }
+        }
+
+        .header-motocross {
+            grid-template-columns: 1fr;
+
+            .left-moto {
+                padding: 4rem 0 3rem;
+            }
+
+            .right-moto {
+                transform: none;
+                margin-bottom: 4rem;
+            }
+        }
+
+        .content-motocross {
+            .header-content {
+                padding: 2rem 5% 0;
+            }
+
+            .columns-2 {
+                padding: 2rem 5% 4rem;
+
+                .card-2 p {
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-motocross {
+            height: 50vh;
+        }
+
+        .header-motocross {
+            .left-moto {
+                padding: 3rem 0 2rem;
+
+                .mini-band {
+                    padding: 1.5rem;
+                }
+            }
+
+            .right-moto {
+                grid-template-rows: auto auto;
+                margin-bottom: 3rem;
+
+                >div {
+                    padding: 1rem;
+                    gap: 0.5rem;
+                }
+            }
+        }
+
+        .content-motocross {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .columns-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+
+
+/*SNOWBOARDING*/
+.snowboarding {
+    background-color: black;
+    color: var(--crema);
+
+    .hero-snowboarding {
+        background-image: url(../IMAGENES/SPORTS/hero-snowboard.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: right;
+        height: 90vh;
+
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+
+        h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-style: normal;
+            color: white;
+            font-size: clamp(3rem, 1.04rem + 7.467vw, 10rem);
+            padding: 1.5rem 7rem;
+        }
+    }
+
+    .header-snowboarding {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        border-bottom: solid 3px var(--gris);
+        margin: 0 auto;
+        width: 90%;
+
+        .left-snow {
+            padding: 8rem 5rem 8rem 2rem;
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(3rem, 2.44rem + 2.133vw, 5rem);
+                padding-bottom: 1.5rem;
+            }
+
+            p {
+                font-family: Inter;
+                font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+                line-height: clamp(1.7rem, 1.616rem + 0.32vw, 2rem);
+                padding-bottom: 2rem;
+                color: var(--wwl);
+
+            }
+
+            .mini-band {
+                border-left: solid 5px var(--naranja);
+                background-color: var(--crema);
+                padding: 2rem;
+
+
+                h3 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                    color: black;
+                    padding-bottom: 1rem;
+
+                }
+
+                p {
+                    display: flex;
+                    align-items: flex-end;
+                    padding: 0.5rem;
+                    color: var(--naranja);
+                    font-weight: bold;
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .right-snow {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 10rem);
+            gap: 1rem;
+            align-self: center;
+            transform: translateY(-5rem);
+
+
+
+            >div {
+                padding: 1.5rem 1.7rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background-color: var(--gris);
+
+                h1 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                }
+
+                .high {
+                    font-family: Inter;
+                    font-weight: bold;
+                }
+
+                p {
+                    font-family: Inter;
+                    color: var(--wwl);
+                }
+            }
+
+            .cuadro2 {
+                background-color: var(--naranja);
+                color: black;
+
+                p {
+                    color: black;
+                }
+            }
+        }
+    }
+
+    .content-snowboarding {
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 6rem 0rem;
+            align-items: flex-end;
+
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(2.5rem, 2.08rem + 1.6vw, 4rem);
+            }
+
+            .mini-label-1 {
+                display: flex;
+                color: white;
+                padding: 0.4rem 1.8rem 0.4rem 1.2rem;
+                background-image: url(../IMAGENES/mini-label.png);
+                background-repeat: no-repeat;
+                background-size: 100% 100%;
+                background-position: center;
+
+                p {
+                    font-family: Inter;
+                    margin: 0;
+                    font-size: 0.85rem;
+                }
+            }
+        }
+
+        .columns-2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 2rem 6rem 6rem;
+
+            .card-2 {
+                h3 {
+                    font-family: Anton;
+                    font-synthesis: none;
+                    font-size: 2rem;
+                    padding: 1rem 0rem 0.8rem 0.3rem;
+                }
+
+                p {
+                    font-family: Inter;
+                    color: var(--wwl);
+                    font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                    padding: 0 2rem 1rem 0.3rem;
+
+                }
+
+            }
+        }
+    }
+
+    @media (max-width: 1600px) {
+        .header-snowboarding {
+            .left-snow {
+                p br {
+                    display: none;
+                }
+
+                .mini-band h3 br {
+                    display: none;
+                }
+            }
+        }
+
+        .content-snowboarding {
+            .columns-2 {
+                gap: 2rem;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .hero-snowboarding {
+            height: 60vh;
+            background-position: 95%;
+
+
+            h1 {
+                padding: 1.5rem 5%;
+            }
+        }
+
+        .header-snowboarding {
+            grid-template-columns: 1fr;
+
+            .left-snow {
+                padding: 4rem 0 3rem;
+            }
+
+            .right-snow {
+                transform: none;
+                margin-bottom: 4rem;
+            }
+        }
+
+        .content-snowboarding {
+            .header-content {
+                padding: 2rem 5% 0;
+            }
+
+            .columns-2 {
+                padding: 2rem 5% 4rem;
+
+                .card-2 p {
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-snowboarding {
+            height: 50vh;
+        }
+
+        .header-snowboarding {
+            .left-snow {
+                padding: 3rem 0 2rem;
+
+                .mini-band {
+                    padding: 1.5rem;
+                }
+            }
+
+            .right-snow {
+                grid-template-rows: auto auto;
+                margin-bottom: 3rem;
+
+                >div {
+                    padding: 1rem;
+                    gap: 0.5rem;
+                }
+            }
+        }
+
+        .content-snowboarding {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .columns-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+
+
+/*WINGSUIT*/
+.WINGSUIT {
+    background-color: var(--blanco);
+
+    .hero-wingsuit {
+        background-image: url(../IMAGENES/SPORTS/hero-wing.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 90vh;
+
+        display: flex;
+        align-items: flex-end;
+
+        h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-style: normal;
+            color: white;
+            font-size: clamp(4rem, 2.32rem + 6.4vw, 10rem);
+            padding: 1.5rem 7rem;
+        }
+    }
+
+    .header-wingsuit {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        border-bottom: solid 3px var(--gris);
+        margin: 0 auto;
+        width: 90%;
+
+        .left-wing {
+            padding: 8rem 5rem 8rem 2rem;
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(3rem, 2.44rem + 2.133vw, 5rem);
+                padding-bottom: 1.5rem;
+            }
+
+            p {
+                font-family: Inter;
+                font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+                line-height: clamp(1.7rem, 1.616rem + 0.32vw, 2rem);
+                padding-bottom: 2rem;
+
+            }
+
+            .mini-band {
+                border-left: solid 5px var(--naranja);
+                background-color: black;
+                padding: 2rem;
+
+
+                h3 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                    color: white;
+                    padding-bottom: 1rem;
+
+                }
+
+                p {
+                    display: flex;
+                    align-items: flex-end;
+                    padding: 0.5rem;
+                    color: var(--naranja);
+                    font-weight: bold;
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .right-wing {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 10rem);
+            gap: 1rem;
+            align-self: center;
+            transform: translateY(-5rem);
+
+
+
+            >div {
+                padding: 1.5rem 1.7rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background-color: var(--wwl);
+
+                h1 {
+                    font-family: 'Barlow Condensed';
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                }
+
+                .high {
+                    font-family: Inter;
+                    font-weight: bold;
+                }
+
+                p {
+                    font-family: Inter;
+                }
+            }
+
+            .cuadro1 {
+                background-color: var(--naranja);
+            }
+
+            .cuadro3 {
+                background-color: var(--gris);
+                color: var(--crema);
+            }
+        }
+    }
+
+    .content-wingsuit {
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 6rem 0rem;
+            align-items: flex-end;
+
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-style: normal;
+                font-size: clamp(2.5rem, 2.08rem + 1.6vw, 4rem);
+            }
+
+            .mini-label-1 {
+                display: flex;
+                color: white;
+                padding: 0.4rem 1.8rem 0.4rem 1.2rem;
+                background-image: url(../IMAGENES/mini-label.png);
+                background-repeat: no-repeat;
+                background-size: 100% 100%;
+                background-position: center;
+
+                p {
+                    font-family: Inter;
+                    margin: 0;
+                    font-size: 0.85rem;
+                }
+            }
+        }
+
+        .columns-2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 2rem 6rem 6rem;
+
+            .card-2 {
+                h3 {
+                    font-family: Anton;
+                    font-synthesis: none;
+                    font-size: 2rem;
+                    padding: 1rem 0rem 0.8rem 0.3rem;
+                }
+
+                p {
+                    font-family: Inter;
+                    color: #474747;
+                    font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                    padding: 0 2rem 1rem 0.3rem;
+
+                }
+
+            }
+        }
+    }
+
+    @media (max-width: 1600px) {
+        .header-wingsuit {
+            .left-wing {
+                p br {
+                    display: none;
+                }
+
+                .mini-band h3 br {
+                    display: none;
+                }
+            }
+        }
+
+        .content-wingsuit {
+            .columns-2 {
+                gap: 2rem;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .hero-wingsuit {
+            height: 60vh;
+            background-position: 60%;
+
+            h1 {
+                padding: 1.5rem 5%;
+            }
+        }
+
+        .header-wingsuit {
+            grid-template-columns: 1fr;
+
+            .left-wing {
+                padding: 4rem 0 3rem;
+            }
+
+            .right-wing {
+                transform: none;
+                margin-bottom: 4rem;
+            }
+        }
+
+        .content-wingsuit {
+            .header-content {
+                padding: 2rem 5% 0;
+            }
+
+            .columns-2 {
+                padding: 2rem 5% 4rem;
+
+                .card-2 p {
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-wingsuit {
+            height: 50vh;
+        }
+
+        .header-wingsuit {
+            .left-wing {
+                padding: 3rem 0 2rem;
+
+                .mini-band {
+                    padding: 1.5rem;
+                }
+            }
+
+            .right-wing {
+                grid-template-rows: auto auto;
+                margin-bottom: 3rem;
+
+                >div {
+                    padding: 1rem;
+                    gap: 0.5rem;
+                }
+            }
+        }
+
+        .content-wingsuit {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .columns-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+
+/*WHERE TO START*/
+.where-start {
+    background-color: var(--naranja);
+    padding: 9rem 6rem 10rem;
+
+    .header-start {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        padding-bottom: 7rem;
+    }
+
+    .left-start {
+        .mini-title {
+            font-family: Inter;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 0.15rem;
+            color: var(--crema);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(3rem, 2.16rem + 3.2vw, 6rem);
+            line-height: 1;
+        }
+    }
+
+    .right-start {
+        font-family: Inter;
+
+        h3 {
+            font-size: clamp(1.2rem, 1.046rem + 0.587vw, 1.75rem);
+            line-height: 1.5;
+        }
+
+        p {
+            color: var(--crema);
+            font-size: clamp(1rem, 0.916rem + 0.32vw, 1.3rem);
+            line-height: 1.5;
+        }
+    }
+
+    .cards-start {
+        display: grid;
+        /* los tres pasos en columnas */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+
+        .card-start {
+            background-color: black;
+            padding: 2.5rem;
+
+            h1 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(3.5rem, 3.01rem + 1.867vw, 5.25rem);
+                color: var(--naranja);
+            }
+
+            h3 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(1.75rem, 1.54rem + 0.8vw, 2.5rem);
+                color: var(--crema);
+                padding: 1rem 0;
+            }
+
+            p {
+                font-family: Inter;
+                color: var(--wwl);
+                font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                line-height: 1.5;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 6rem 5%;
+
+        .header-start {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        .cards-start {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 4rem 5% 5rem;
+
+        .cards-start {
+            .card-start {
+                padding: 1.5rem;
+            }
+        }
+    }
+}
+
+
+/*FOOTER*/
+.footer {
+    background-color: black;
+    color: white;
+    font-family: Inter;
+    justify-content: center;
+
+    .superior-part {
+        display: grid;
+        grid-template-columns: 2fr repeat(3, 1fr);
+        padding: 6rem;
+
+    }
+
+    .header-footer {
+        a img {
+            width: 35%;
+            padding-bottom: 1rem;
+        }
+
+        p {
+            color: var(--wwl);
+            font-size: 0.8rem;
+        }
+    }
+
+    .column-footer-1,
+    .column-footer-2,
+    .column-footer-3 {
+
+        .titulillo,
+        .titulillo2 {
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        li {
+            list-style: none;
+
+            a {
+                color: white;
+                line-height: 2rem;
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--naranja);
+                }
+            }
+        }
+
+        p {
+            line-height: 2rem;
+        }
+    }
+
+    .img-footer {
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: 80%;
+            height: auto;
+            object-fit: cover;
+            object-position: center;
+
+        }
+    }
+
+
+    /*Sub-footer*/
+    .sub-footer {
+        display: flex;
+        justify-content: space-between;
+        margin: 0 auto;
+        padding: 2rem 0;
+        border-top: solid 2px #9c9c9c;
+        width: 90%;
+
+        p {
+            font-size: clamp(0.6rem, 0.544rem + 0.213vw, 0.8rem);
+            color: #9c9c9c;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .superior-part {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            padding: 6rem 5%;
+
+            .titulillo2 {
+                padding-top: 4rem;
+            }
+        }
+    }
+
+    @media (max-width: 730px) {
+        .superior-part {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            padding: 4rem 5%;
+
+            .titulillo,
+            .titulillo2 {
+                padding-top: 3rem;
+            }
+        }
+    }
+}

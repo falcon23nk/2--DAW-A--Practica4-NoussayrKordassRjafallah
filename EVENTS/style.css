@@ -1,0 +1,1275 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+:root {
+    --naranja: #FF6200;
+    --crema: #F1EDE5;
+    --gris: #242424;
+    --wwl: #DED8C8;
+    --blanco: #F1EDE5;
+    --p: #B9B4AB;
+
+}
+
+body,
+html {
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/*HERO*/
+.hero {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background-image: url(../IMAGENES/EVENTS/hero-event.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: right;
+
+
+    .mini-label {
+        display: inline-block;
+        margin: auto 5rem 0;
+        padding: 0.5rem 3rem 0.5rem 1rem;
+        background-image: url(../IMAGENES/EVENTS/Vector.png);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+
+        p {
+            padding: 0;
+            color: black;
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(0.9rem, 0.844rem + 0.213vw, 1.1rem);
+            line-height: 1.5;
+        }
+    }
+
+    h1 {
+        padding: 1rem 5rem;
+        color: white;
+        font-family: 'Barlow Condensed';
+        font-weight: 900;
+        font-size: clamp(4rem, 2.6rem + 5.333vw, 9rem);
+        line-height: 1;
+
+        span {
+            color: var(--naranja);
+        }
+    }
+
+    p {
+        color: var(--crema);
+        padding: 1rem 5rem 6rem;
+        font-family: Inter;
+        line-height: 1.5;
+        font-size: clamp(1rem, 0.972rem + 0.107vw, 1.1rem);
+    }
+
+    @media (max-width: 1600px) {
+        p {
+            padding-bottom: 3rem;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        height: 70vh;
+        background-position: 90%;
+
+        .mini-label {
+            margin: auto 5% 0;
+        }
+
+        h1 {
+            padding: 0 5%;
+        }
+
+        p {
+            padding: 1rem 5% 3rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        /* le pongo un degradado negro para que se lea el texto en móvil */
+        background-image: linear-gradient(transparent, black), url(../IMAGENES/EVENTS/hero-event.png);
+        background-size: auto 108%;
+        background-position: 90% bottom;
+
+        .mini-label {
+            padding: 0.3rem 3rem 0.3rem 1rem;
+            background-size: 90% 100%;
+        }
+
+        p br {
+            display: none;
+        }
+    }
+}
+
+/*NAV*/
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+
+    .nav-logo {
+        position: absolute;
+        top: 2rem;
+        left: 2rem;
+        z-index: 22;
+        transition: top 0.5s, left 0.5s, opacity 0.5s;
+
+        img {
+            display: block;
+        }
+    }
+
+    .nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 5rem;
+        width: 55rem;
+        margin-left: auto;
+        padding: 1rem 12rem 1.35rem 0;
+        list-style: none;
+        background-image: url("../IMAGENES/nav-iconos.png"), url("../IMAGENES/nav-larga.png"), url("../IMAGENES/nav-fondo.png");
+        background-position: right, left, right;
+        background-repeat: no-repeat;
+        transition: width 0.5s ease;
+
+        li a {
+            text-decoration: none;
+            color: white;
+            font-size: 0.8rem;
+            font-family: Special Gothic Expanded One;
+
+            &:hover,
+            &.active {
+                color: var(--naranja);
+            }
+        }
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    &.scrolled {
+        .nav-logo {
+            top: 0.5rem;
+            left: 8rem;
+        }
+
+        .nav {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .nav {
+            width: 38rem;
+            gap: 1.5rem;
+            padding-right: 10rem;
+        }
+    }
+
+    @media (max-width: 900px) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        transition: background-color 0.4s;
+
+        .nav-logo {
+            position: static;
+
+            img {
+                width: 9rem;
+            }
+        }
+
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 2.5rem;
+            height: 2.5rem;
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            z-index: 23;
+
+            span {
+                display: block;
+                height: 2px;
+                width: 1.6rem;
+                background: var(--crema);
+                border-radius: 99px;
+                transition: .3s ease;
+
+                &:nth-child(3) {
+                    width: 1.2rem;
+                }
+            }
+        }
+
+        .primary-navigation {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            padding: 0 4rem;
+            background-color: black;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(100%);
+            transition:
+                opacity .4s ease,
+                visibility 0s linear .5s,
+                transform .5s ease-in-out;
+        }
+
+        .nav {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 0;
+            background-image: none;
+
+            li {
+                min-width: 100%;
+                border-bottom: solid 1px var(--crema);
+                margin-bottom: 1rem;
+            }
+
+            li a {
+                display: block;
+                font-size: clamp(2rem, 1.58rem + 1.6vw, 3.5rem);
+                padding-bottom: 1rem;
+            }
+        }
+
+        &.scrolled {
+            background-color: var(--gris);
+            border-bottom: solid 3px white;
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    body.menu-open {
+        overflow: hidden;
+
+        .nav-bar .primary-navigation {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+            transition:
+                opacity .4s ease,
+                visibility 0s,
+                transform .5s ease-in-out;
+        }
+
+        .nav-bar .menu-toggle span {
+            &:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+                width: 1.6rem;
+            }
+        }
+    }
+}
+
+/*WWL WORLD FINAL*/
+.WWL {
+    background-image: url(../IMAGENES/EVENTS/WWL.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 85vh;
+    padding: 7rem;
+
+    .mini-label {
+        display: inline-block;
+        padding: 0.5rem 3rem 0.5rem 1rem;
+        background-image: url(../IMAGENES/EVENTS/Vector.png);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+
+        p {
+            padding: 0;
+            color: black;
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(0.9rem, 0.844rem + 0.213vw, 1.1rem);
+            line-height: 1.5;
+        }
+    }
+
+    h1 {
+        font-family: 'Barlow Condensed';
+        font-weight: 900;
+        color: white;
+        font-size: clamp(3.5rem, 2.66rem + 3.2vw, 6.5rem);
+        line-height: 1;
+        padding: 1.5rem 0;
+    }
+
+    p {
+        font-family: Inter;
+        color: var(--crema);
+        font-size: clamp(1rem, 0.972rem + 0.107vw, 1.1rem);
+        line-height: 1.5;
+    }
+
+    .cards-WWL {
+        display: grid;
+        grid-template-columns: 1fr repeat(2, 1.5fr);
+        gap: 1rem;
+        width: 35%;
+        margin-top: 1rem;
+
+        .card-WWL1,
+        .card-WWL {
+            background-color: var(--gris);
+            padding: 1rem;
+
+            p {
+                font-weight: bold;
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                color: var(--crema);
+                font-size: clamp(1.4rem, 1.288rem + 0.427vw, 1.8rem);
+            }
+        }
+
+        .card-WWL1 {
+            background-color: var(--naranja);
+
+            p,
+            h2 {
+                color: black;
+            }
+        }
+    }
+
+    button {
+        padding: 1rem 2rem;
+        margin-top: 2rem;
+        background-color: white;
+        border: none;
+        font-family: Inter;
+        font-weight: bold;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        cursor: pointer;
+
+        &:hover {
+            color: white;
+            background-color: black;
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 6rem;
+
+        .cards-WWL {
+            width: 50%;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        min-height: auto;
+        padding: 5rem 5%;
+
+        .cards-WWL {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 600px) {
+        p br {
+            display: none;
+        }
+
+        .cards-WWL {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+/*CHAMPIONSHIPS*/
+.championships {
+    background-color: var(--blanco);
+    padding: 7rem;
+
+    .header-life {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 5rem;
+        padding-bottom: 3rem;
+    }
+
+    .left-column {
+        .label p {
+            font-family: Inter;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        .title-1 h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+            line-height: 1;
+        }
+    }
+
+    .right-column {
+        font-family: Inter;
+
+        h3 {
+            font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+            line-height: 1.5;
+        }
+
+        p {
+            color: #474747;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        br {
+            display: none;
+        }
+    }
+
+    .content-champion {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+
+        .card-champion1,
+        .card-champion2,
+        .card-champion3 {
+            display: flex;
+            flex-direction: column;
+            min-height: 26rem;
+            padding: 2rem;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+
+            p {
+                font-family: Inter;
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .type {
+                font-weight: bold;
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+            }
+
+            h1 {
+                /* empja el título hacia abajo de la tarjeta */
+                margin-top: auto;
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(3rem, 2.72rem + 1.067vw, 4rem);
+                padding-bottom: 0.5rem;
+            }
+
+            br {
+                display: none;
+            }
+        }
+
+        .card-champion1 {
+            background-image: url(../IMAGENES/EVENTS/naranja.png);
+        }
+
+        .card-champion2 {
+            background-image: url(../IMAGENES/EVENTS/negro.png);
+            color: var(--crema);
+        }
+
+        .card-champion3 {
+            background-image: url(../IMAGENES/EVENTS/crema.png);
+        }
+
+        .sub-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: solid 1px;
+
+            h3 {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(1.2rem, 1.088rem + 0.427vw, 1.6rem);
+            }
+
+            a {
+                font-family: Inter;
+                font-weight: bold;
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+                text-decoration: none;
+                color: black;
+            }
+        }
+
+        .card-champion2 .sub-card a {
+            color: var(--crema);
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 6rem;
+
+        .content-champion {
+            gap: 1.5rem;
+
+            .card-champion1,
+            .card-champion2,
+            .card-champion3 {
+                min-height: 24rem;
+                padding: 1.5rem;
+            }
+
+            .sub-card a {
+                letter-spacing: 0;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 5rem 5%;
+
+        .header-life {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .content-champion {
+            grid-template-columns: 1fr;
+
+            .card-champion1,
+            .card-champion2,
+            .card-champion3 {
+                min-height: 20rem;
+            }
+        }
+    }
+}
+
+/*RACE*/
+.race {
+    background-color: black;
+    padding: 7rem;
+
+    .header-race {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 5rem;
+        padding-bottom: 3rem;
+    }
+
+    .left-column {
+        .label p {
+            font-family: Inter;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        .title-1 h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+            line-height: 1;
+            color: white;
+        }
+    }
+
+    .right-column {
+        font-family: Inter;
+
+        h3 {
+            font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+            line-height: 1.5;
+            color: white;
+
+
+        }
+
+        p {
+            color: var(--crema);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        br {
+            display: none;
+        }
+    }
+
+    /*Timeline*/
+    .bio-timeline {
+        .timeline-list {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: relative;
+
+            /* la línea que une todas las horas */
+            /* el círculo de cada hora */
+            &::before {
+                content: "";
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                height: 1px;
+                background: var(--blanco);
+            }
+        }
+
+        .timeline-item,
+        .timeline-item2 {
+            flex: 1;
+            position: relative;
+            padding-top: 30px;
+            margin: 0;
+            text-align: left;
+
+            h2 {
+                font-size: clamp(2.5rem, 2.36rem + 0.533vw, 3rem);
+                margin: 0 0 0.5rem;
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                color: var(--naranja);
+            }
+
+            h3 {
+                font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                padding-bottom: 0.5rem;
+                color: white;
+            }
+
+
+            p {
+                font-size: 0.9rem;
+                font-family: Inter;
+                line-height: 1.5;
+                margin: 0;
+                color: var(--p);
+            }
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 4px;
+                left: 0;
+                width: 16px;
+                height: 16px;
+                background: white;
+                border-radius: 50%;
+                box-sizing: content-box;
+            }
+        }
+
+        /* los de las carrerass van en naranja */
+        .timeline-item2::before {
+            background: var(--naranja);
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 6rem;
+    }
+
+    @media (max-width: 1024px) {
+        padding: 5rem 5%;
+
+        .header-race {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .bio-timeline {
+            .timeline-list {
+                /* en tablet la linea se pone en vertical */
+                flex-direction: column;
+
+                &::before {
+                    top: 10px;
+                    bottom: 10px;
+                    left: 8px;
+                    width: 1px;
+                    height: auto;
+                }
+            }
+
+            .timeline-item,
+            .timeline-item2 {
+                padding-top: 0;
+                padding-left: 3rem;
+            }
+        }
+    }
+}
+
+
+/*CALENDAR*/
+.CALENDAR {
+    background-color: var(--blanco);
+    padding: 7rem;
+
+    .header-race {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 5rem;
+        padding-bottom: 3rem;
+    }
+
+    .left-column {
+        .label p {
+            font-family: Inter;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        .title-1 h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+            line-height: 1;
+            color: black;
+        }
+    }
+
+    .right-column {
+        font-family: Inter;
+
+        h3 {
+            font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+            line-height: 1.5;
+            color: black;
+
+
+        }
+
+        p {
+            color: black;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        br {
+            display: none;
+        }
+    }
+
+    .calendar-table {
+
+        .calendar-head,
+        .calendar-row {
+            display: grid;
+            /* cabecera y filas usan las mismas columnas para que cuadren */
+            grid-template-columns: 1fr 2fr 1.5fr 1.5fr 1fr;
+            align-items: center;
+            font-family: Inter;
+        }
+
+        .calendar-head {
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding-bottom: 1rem;
+            border-bottom: solid 2px var(--gris);
+        }
+
+        .calendar-row {
+            padding: 1.5rem 0;
+            border-bottom: solid 1px var(--p);
+
+            .event-date {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+                color: var(--naranja);
+            }
+
+            .event-name {
+                font-family: 'Barlow Condensed';
+                font-weight: 900;
+                font-size: clamp(1.3rem, 1.216rem + 0.32vw, 1.6rem);
+            }
+
+            .event-discipline {
+                font-weight: bold;
+            }
+
+            .ticket-btn,
+            .ticket-btn-soon {
+                display: inline-block;
+                font-size: 0.9rem;
+                font-weight: bold;
+                padding: 0.6rem 1.5rem;
+            }
+
+            .ticket-btn {
+                text-decoration: none;
+                color: black;
+                background-color: var(--naranja);
+                border: solid 1px var(--naranja);
+
+                &:hover {
+                    color: white;
+
+                    background-color: black;
+                }
+            }
+
+            .ticket-btn-soon {
+                border: solid 1px var(--p);
+            }
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 6rem;
+    }
+
+    @media (max-width: 1024px) {
+        padding: 5rem 5%;
+
+        .header-race {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .calendar-table {
+            .calendar-head {
+                /* en móvil quito la cabecera porque no cabe */
+                display: none;
+            }
+
+            .calendar-row {
+                grid-template-columns: 1fr 1.5fr;
+                gap: 1rem;
+            }
+        }
+    }
+}
+
+/*HALL OF FAME*/
+.hall-of-fame {
+    background-color: black;
+    color: white;
+    padding: 7rem;
+    font-family: Inter;
+
+    .header-fame {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 5rem;
+        padding-bottom: 3rem;
+    }
+
+    .left-column {
+        .label {
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+            line-height: 1;
+
+            span {
+                color: var(--naranja);
+            }
+        }
+    }
+
+    .right-column {
+        line-height: 1.5;
+
+        h3 {
+            font-size: clamp(1.1rem, 1.044rem + 0.213vw, 1.3rem);
+        }
+
+        p {
+            color: var(--crema);
+        }
+    }
+
+    .athletes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 32rem);
+        /* rellena por columnas, así cada deporte queda en la suya */
+        grid-auto-flow: column;
+        gap: 2rem 0;
+    }
+
+    .athlete {
+        /* relative para poder poner el texto encima de la foto */
+        position: relative;
+
+        .foto {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* para que no se corten las cabezas */
+            object-position: top;
+            /* blanco y negro hasta que pasas el ratón */
+            filter: grayscale(100%);
+            transition: filter 0.5s;
+        }
+
+        &:hover .foto {
+            filter: none;
+        }
+    }
+
+    .athlete-text {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 6rem 2rem 2rem;
+        /* degradado para que se lea el nombre */
+        background-image: linear-gradient(transparent, black);
+
+        .sport {
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--crema);
+        }
+
+        h2 {
+            padding: 0.5rem 0;
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(1.5rem, 1.08rem + 1.6vw, 3rem);
+            line-height: 1;
+        }
+
+        span {
+            font-family: 'Barlow Condensed';
+            font-weight: 900;
+            font-size: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+            color: var(--naranja);
+        }
+    }
+
+    .redes {
+        display: flex;
+        gap: 1rem;
+        padding-top: 0.8rem;
+
+        img {
+            display: block;
+            width: 1rem;
+        }
+
+        a:hover {
+            opacity: 0.5;
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 6rem;
+
+        .athletes {
+            grid-template-rows: repeat(2, 26rem);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 5rem 5%;
+
+        .header-fame {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .athletes {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 24rem);
+            grid-auto-flow: row;
+            gap: 1rem 0;
+        }
+
+        .athlete .foto {
+            filter: none;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .athletes {
+            grid-template-rows: repeat(3, 18rem);
+        }
+
+        .athlete-text {
+            padding: 4rem 1rem 1rem;
+
+            .sport {
+                letter-spacing: 0;
+            }
+        }
+    }
+}
+
+/*BE THERE*/
+.be-there {
+    background-image: url(../IMAGENES/EVENTS/banner.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 60vh;
+    padding: 2rem 7rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    h1 {
+        font-family: 'Barlow Condensed';
+        font-weight: 900;
+        font-style: normal;
+        font-size: clamp(3.4rem, 1.552rem + 7.04vw, 10rem);
+        color: white;
+
+        span {
+            color: var(--naranja);
+        }
+    }
+
+    p {
+        font-size: clamp(0.8rem, 0.744rem + 0.213vw, 1rem);
+        line-height: clamp(1.5rem, 1.36rem + 0.533vw, 2rem);
+        color: var(--crema);
+        font-family: Inter;
+    }
+
+    button {
+        padding: 1rem 2rem;
+        background-color: var(--naranja);
+        border: none;
+        color: black;
+        font-family: Inter;
+        font-weight: bold;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        margin-top: 2rem;
+        cursor: pointer;
+        border: solid 1px black;
+
+        &:hover {
+            background-color: black;
+            color: white;
+        }
+    }
+
+    @media (max-width: 1600px) {
+        padding: 2rem 6rem;
+    }
+
+    @media (max-width: 1024px) {
+        min-height: auto;
+        padding: 5rem 5%;
+        background-image: linear-gradient(to right, black, transparent), url(../IMAGENES/EVENTS/banner.jpg);
+    }
+
+    @media (max-width: 600px) {
+        p {
+            width: 70%;
+
+            br {
+                display: none;
+            }
+        }
+    }
+}
+
+
+/*FOOTER*/
+.footer {
+    background-color: black;
+    color: white;
+    font-family: Inter;
+    justify-content: center;
+
+    .superior-part {
+        display: grid;
+        grid-template-columns: 2fr repeat(3, 1fr);
+        padding: 6rem;
+
+    }
+
+    .header-footer {
+        a img {
+            width: 35%;
+            padding-bottom: 1rem;
+        }
+
+        p {
+            color: var(--wwl);
+            font-size: 0.8rem;
+        }
+    }
+
+    .column-footer-1,
+    .column-footer-2,
+    .column-footer-3 {
+
+        .titulillo,
+        .titulillo2 {
+            color: var(--naranja);
+            padding-bottom: 1rem;
+        }
+
+        li {
+            list-style: none;
+
+            a {
+                color: white;
+                line-height: 2rem;
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--naranja);
+                }
+            }
+        }
+
+        p {
+            line-height: 2rem;
+        }
+    }
+
+    .img-footer {
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: 80%;
+            height: auto;
+            object-fit: cover;
+            object-position: center;
+
+        }
+    }
+
+
+    /*Sub-footer*/
+    .sub-footer {
+        display: flex;
+        justify-content: space-between;
+        margin: 0 auto;
+        padding: 2rem 0;
+        border-top: solid 2px #9c9c9c;
+        width: 90%;
+
+        p {
+            font-size: clamp(0.6rem, 0.544rem + 0.213vw, 0.8rem);
+            color: #9c9c9c;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .superior-part {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            padding: 6rem 5%;
+
+            .titulillo2 {
+                padding-top: 4rem;
+            }
+        }
+    }
+
+    @media (max-width: 730px) {
+        .superior-part {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            padding: 4rem 5%;
+
+            .titulillo,
+            .titulillo2 {
+                padding-top: 3rem;
+            }
+        }
+    }
+}
